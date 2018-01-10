@@ -43,7 +43,8 @@ saveToArray(thingtosave)
 ### Save Data to Local Storage
 
 3. As you see the savetoArray() calls the savealltolocalstorage() -> found in [main.js](https://github.com/NERVEUML/Test-runner-webapp/blob/single/www/js/main.js).
-    3.1 this results in the allthings local object to match the local storage allthings object
+    
+   3.1 this results in the allthings local object to match the local storage allthings object
 
 ```javascript
 savealltolocalstorage()
