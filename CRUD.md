@@ -10,8 +10,9 @@ All updates are logged and save with HTML5 localStorage.
    
     1.2 This will return an object containing the from each input element for the given form. The form is defined by the idname parameter. Below is an example of what that might. [Data Models](https://github.com/NERVEUML/Test-runner-webapp/wiki/Data-Models)
 ```javascript
-getobjectFromForm(idname)
+getobjectFromForm(idname){
    return KeyVaueObject;
+}
 // this can be one of the data models located at this 
 //for example
 KeyValueObject = {
@@ -33,11 +34,12 @@ KeyValueObject = {
     2.4 Then will call rerenderall() see below for description. 
 
 ```javascript
-saveToArray(thingtosave)
+saveToArray(thingtosave){
    object = getobjectFromForm();
    allthings[thingtosave].push(object);
    savealltolocalstorage();
    rerenderall();
+}
 ```  
 
 ### Save Data to Local Storage
@@ -47,8 +49,71 @@ saveToArray(thingtosave)
    3.1 this results in the allthings local object to match the local storage allthings object
 
 ```javascript
-savealltolocalstorage()
+savealltolocalstorage(){
     localStorage.setItem("allthings", JSON.stringify(allthings));
-
+}
 ```  
+
+### Update and Display the Data
+
+4. The rerenderall() calls the specific elements to reload the objects from local storage.
+
+```javascript
+function rerenderall() {
+  rerenderElements('runs');
+  rerenderElements('configs');
+  rerenderElements('locations');
+  rerenderElements('evals');
+}
+```
+    4.1 rerender elements grab the list id sets the .innerHTML to empty and reloads all new data 
+
+
+``` javascript
+// the rerender elemtents is broken down to
+ function rerenderElements(kv){
+  list =  getElementbyId(kv);
+    if(kv = runs) if(kv= configs) if(kv=locations) if(kv=eval)
+// calls one of the following fucntions
+createRunElements();
+createConfigElements();
+createEvalElements();
+createLocationElements();
+
+```
+
+### Load on refresh from local Storage
+
+ 5. This is done just with just using the localStorage.getItem() call and below is the function I created to be called on document.onreadystatechange = () => 
+
+```javascript
+
+function returnallfromlocalstorage() {
+  return JSON.parse(localStorage.getItem("allthings"));
+}
+
+// This function is called here :
+ document.onreadystatechange = () => {
+  if (localStorage.allthings !== undefined) {
+    allthings = returnallfromlocalstorage();
+    rerenderall();
+  }
+};
+```
+
+### Delete data from lists
+
+6. This is done by calling a function deleteElementFromAllThings(thingtype, idx) which takes the item of the array it is being called on. Then will remove is from the global allthings object. After that it will call the two previous mentioned functions rerenderall() and  savealltolocalstorage(). 
+
+```javascript
+function deleteElementFromAllThings(thingtype, idx) {
+  var x = allthings[thingtype].splice(idx, 1);
+  rerenderall();
+  savealltolocalstorage();
+  return x;
+}
+```
+
+
+
 
